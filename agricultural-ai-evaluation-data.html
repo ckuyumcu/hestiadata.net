@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agricultural AI Evaluation Data | HESTIA Data</title>
+<meta name="description" content="Evaluate crop-yield predictions against source-linked harvest observations. Inspect open Swiss wheat trial records and request data for your model evaluation.">
+<link rel="canonical" href="https://hestiadata.net/agricultural-ai-evaluation-data.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Agricultural AI Evaluation Data | HESTIA Data">
+<meta property="og:description" content="Field observations for crop-yield model evaluation. Explore a sourced Swiss winter wheat example.">
+<meta property="og:url" content="https://hestiadata.net/agricultural-ai-evaluation-data.html">
+<style>
+:root{--ink:#1c352d;--green:#185943;--ground:#fff8e9;--paper:#fffdf5;--rust:#94381f;--muted:#495d52;--line:#ccd0bd;--mint:#e9eee3;--gold:#e6b845;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+a{color:var(--green);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+a:focus-visible,label:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.wrap{width:min(1090px,calc(100% - 76px));margin-inline:auto}
+.vhide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;top:-5rem;left:1rem;background:white;z-index:2;padding:.5em}.skip:focus{top:1rem}
+.tr{display:none}#choose-tr:checked~* .en{display:none}#choose-tr:checked~* .tr{display:inline}
+header{border-bottom:1px solid var(--line);background:var(--ground)}
+.nav,footer{display:flex;align-items:center;justify-content:space-between;gap:20px}.nav{min-height:65px}
+.logo{display:inline-flex;align-items:center}.logo img{display:block;width:118px;height:52px;object-fit:contain}
+.languages{display:flex;border:1px solid var(--line);padding:3px;border-radius:5px;gap:3px}
+.languages label{padding:8px 10px;font-size:13px;font-weight:680;border-radius:3px;cursor:pointer}
+#choose-en:checked~header label[for=choose-en],#choose-tr:checked~header label[for=choose-tr]{background:var(--ink);color:white}
+#choose-en:focus-visible~header label[for=choose-en],#choose-tr:focus-visible~header label[for=choose-tr]{outline:3px solid var(--rust);outline-offset:2px}
+.hero{background:var(--ground);padding:46px 0 38px;border-bottom:1px solid var(--line)}
+.kicker{font-size:15px;font-weight:700;color:var(--rust);margin:0 0 9px}
+h1,h2,h3,p{margin-top:0}h1{font-size:clamp(37px,4.2vw,63px);font-weight:730;line-height:1.04;letter-spacing:-.048em;margin-bottom:17px;max-width:850px;text-wrap:balance}
+.lead{max-width:780px;font-size:clamp(17px,1.42vw,20px);margin:0}
+.actions{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;justify-content:center;align-items:center;text-align:center;min-height:44px;padding:9px 16px;border:1px solid var(--green);border-radius:5px;text-decoration:none;font-weight:600;font-size:15px}
+.btn.main{color:white;background:var(--green)}.btn:hover{box-shadow:inset 0 0 0 1px currentColor}
+section.band{padding:36px 0;border-bottom:1px solid var(--line);scroll-margin-top:1rem}
+h2{font-size:clamp(26px,2.9vw,37px);line-height:1.15;letter-spacing:-.035em;margin-bottom:13px}
+h3{font-size:18px;line-height:1.3;margin:0 0 6px;letter-spacing:-.018em}
+.sample-grid{display:grid;align-items:start;grid-template-columns:1.15fr 1fr;gap:38px}
+.sample-grid p{color:var(--muted);margin-bottom:12px}.fine{font-size:14px}.credit{font-size:13px}
+.tablecard{border:1px solid var(--line);background:var(--mint);padding:15px 19px;border-radius:7px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}caption{text-align:left;font-weight:650;margin:0 0 6px}
+th,td{text-align:right;padding:7px 0;border-bottom:1px solid #bcc7b7}th:first-child,td:first-child{text-align:left}th{font-size:13px;color:var(--muted)}
+.links{display:flex;gap:6px 16px;flex-wrap:wrap}p.links:last-child{margin-bottom:0}.download{display:inline-block;font-weight:650;padding-top:10px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.grid article{border-top:2px solid var(--line);padding-top:12px}.grid p{color:var(--muted);font-size:15px;margin-bottom:0}
+.scope{max-width:850px;margin-top:19px;margin-bottom:0;padding-left:14px;border-left:3px solid var(--gold);color:var(--muted);font-size:15px}
+footer{padding:20px 0;color:var(--muted);font-size:14px;flex-wrap:wrap}
+@media(max-width:760px){.wrap{width:calc(100% - 36px)}.hero{padding:30px 0}.sample-grid,.grid{grid-template-columns:1fr;gap:16px}.grid article{padding-top:9px}section.band{padding:26px 0}}
+@media(max-width:460px){.hero .btn{width:100%}.tablecard{padding:14px}.nav{min-height:58px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<input class="vhide" type="radio" id="choose-en" name="language" aria-label="English" lang="en" checked>
+<input class="vhide" type="radio" id="choose-tr" name="language" aria-label="Türkçe" lang="tr">
+<a class="skip" href="#main">
+<span lang="en" class="en">Skip to content</span>
+<span lang="tr" class="tr">İçeriğe geç</span>
+</a>
+<header>
+<div class="wrap nav">
+<a class="logo" href="/" aria-label="HESTIA Data">
+<img src="/assets/brand/hestiadata-lacivert-e83fd915.png" alt="HESTIA Data" width="118" height="52">
+</a>
+<div class="languages">
+<label for="choose-en" lang="en">EN</label>
+<label for="choose-tr" lang="tr">TR</label>
+</div>
+</div>
+</header>
+<main id="main">
+<section class="hero">
+<div class="wrap">
+<p class="kicker">
+<span lang="en" class="en">Agricultural AI evaluation data</span>
+<span lang="tr" class="tr">Tarımsal yapay zekâ değerlendirme verileri</span>
+</p>
+<h1>
+<span lang="en" class="en">Evaluate crop-yield predictions against field observations</span>
+<span lang="tr" class="tr">Ürün verimi tahminlerinizi sahadan gelen hasat verileriyle değerlendirin</span>
+</h1>
+<p class="lead">
+<span lang="en" class="en">For AI teams building or comparing crop-yield models. Tell us which observed harvests your evaluation needs. We assess source coverage, measurement units and usage rights for each request.</span>
+<span lang="tr" class="tr">Ürün verimi tahmin modeli geliştiren veya modelleri karşılaştıran ekipler için. Değerlendirmenizde hangi hasat kayıtlarına ihtiyaç duyduğunuzu belirtin. Her talep için kaynakların kapsadığı saha ve sezonları, ölçüm birimlerini ve kullanım haklarını inceliyoruz.</span>
+</p>
+<div class="actions">
+<a class="btn main" href="/#contact">
+<span lang="en" class="en">Request evaluation data</span>
+<span lang="tr" class="tr">Değerlendirme verisi talep et</span>
+</a>
+<a class="btn" href="#sample">
+<span lang="en" class="en">View the field sample</span>
+<span lang="tr" class="tr">Saha örneğini incele</span>
+</a>
+</div>
+</div>
+</section>
+<section class="band" id="sample">
+<div class="wrap sample-grid">
+<div>
+<h2>
+<span lang="en" class="en">Swiss winter wheat trials</span>
+<span lang="tr" class="tr">İsviçre’de kışlık buğday denemeleri</span>
+</h2>
+<p>
+<span lang="en" class="en">Agroscope recorded three replicate plot yields for coded variety V8 at coded site L8 in the 1990 harvest. Each row is one observed grain yield, reported at 15% grain moisture.</span>
+<span lang="tr" class="tr">Agroscope, 1990 hasadında L8 kodlu sahadaki V8 kodlu çeşidin üç tekrarlı deneme parselinde tane verimini kaydetti. Her satır tek bir parselin %15 tane nemi esasına göre bildirilen verimidir.</span>
+</p>
+<p class="fine">
+<span lang="en" class="en">These public observations illustrate the target a model could predict. The extract contains no dated forecast for these plots, so a prediction error cannot be calculated from it.</span>
+<span lang="tr" class="tr">Bu açık kayıtlar modelin tahmin edebileceği hedefi örnekler. Bu parseller için tarihli bir model tahmini bulunmadığından bu kesitte tahmin hatası hesaplanamaz.</span>
+</p>
+<p class="credit">
+<span lang="en" class="en">Lilia Levy Häner and colleagues, Agroscope, 2025. The extract uses version 1.0.0. HESTIA selected the rows and labelled the fields.</span>
+<span lang="tr" class="tr">Lilia Levy Häner ve çalışma arkadaşları, Agroscope, 2025. Kesit, veri setinin 1.0.0 sürümünden alındı. Satır seçimi ve alan etiketleri HESTIA’ya aittir.</span>
+</p>
+<p class="links credit">
+<a href="https://doi.org/10.5281/zenodo.16420898">
+<span lang="en" class="en">Source on Zenodo</span>
+<span lang="tr" class="tr">Zenodo kaynak kaydı</span>
+</a>
+<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+</p>
+</div>
+<div class="tablecard">
+<table>
+<caption>
+<span lang="en" class="en">Harvest 1990 · Site L8 · Variety V8</span>
+<span lang="tr" class="tr">1990 hasadı · Saha L8 · Çeşit V8</span>
+</caption>
+<thead>
+<tr>
+<th scope="col">
+<span lang="en" class="en">Replicate</span>
+<span lang="tr" class="tr">Tekrar</span>
+</th>
+<th scope="col">
+<span lang="en" class="en">Grain yield (dt/ha)</span>
+<span lang="tr" class="tr">Tane verimi (dt/ha)</span>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>
+<span lang="en" class="en">32.9</span>
+<span lang="tr" class="tr">32,9</span>
+</td>
+</tr>
+<tr>
+<td>2</td>
+<td>
+<span lang="en" class="en">33.8</span>
+<span lang="tr" class="tr">33,8</span>
+</td>
+</tr>
+<tr>
+<td>3</td>
+<td>
+<span lang="en" class="en">42.4</span>
+<span lang="tr" class="tr">42,4</span>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="credit" style="margin:8px 0 0">1 dt = 100 kg</p>
+<a class="download" download="agricultural-ai-evaluation.json" href="assets/samples/agricultural-ai-evaluation.json">
+<span lang="en" class="en">Download sample data (JSON)</span>
+<span lang="tr" class="tr">Örnek veriyi indir (JSON)</span>
+</a>
+</div>
+</div>
+</section>
+<section class="band">
+<div class="wrap">
+<h2>
+<span lang="en" class="en">What to include in your request</span>
+<span lang="tr" class="tr">Talebinize hangi bilgileri eklemelisiniz?</span>
+</h2>
+<div class="grid">
+<article>
+<h3>
+<span lang="en" class="en">Crop, region and seasons</span>
+<span lang="tr" class="tr">Ürün, bölge ve sezonlar</span>
+</h3>
+<p>
+<span lang="en" class="en">Identify the crop, target countries or regions, harvest years and the prediction unit, such as plot, field or district.</span>
+<span lang="tr" class="tr">Ürünü, hedef ülke veya bölgeleri, hasat yıllarını ve tahmin ölçeğini belirtin. Örneğin deneme parseli, tarla veya ilçe.</span>
+</p>
+</article>
+<article>
+<h3>
+<span lang="en" class="en">Forecast and target</span>
+<span lang="tr" class="tr">Tahmin tarihi ve hedef</span>
+</h3>
+<p>
+<span lang="en" class="en">Specify the last date on which model inputs may be known, when each input became available, the outcome to compare and its units. Include the basis for moisture or area if relevant.</span>
+<span lang="tr" class="tr">Model girdileri için son bilgi tarihini, her girdinin ne zaman erişilebilir olduğunu, karşılaştırılacak sonucu ve birimini yazın. İlgiliyse nem veya alan esasını ekleyin.</span>
+</p>
+</article>
+<article>
+<h3>
+<span lang="en" class="en">Evaluation and permitted use</span>
+<span lang="tr" class="tr">Değerlendirme ve izinler</span>
+</h3>
+<p>
+<span lang="en" class="en">State which sites or seasons must be held out of training, whether you need evaluation or training rights, and whether you want row-level discrepancies or a results debrief.</span>
+<span lang="tr" class="tr">Eğitimden ayrı tutulacak saha veya sezonları, değerlendirme ya da eğitim için gereken hakları ve çıktıda satır bazında sapmaları mı yoksa bir sonuç değerlendirmesi mi istediğinizi belirtin.</span>
+</p>
+</article>
+</div>
+<p class="scope">
+<span lang="en" class="en">We welcome briefs from any country. Coverage, release dates, permissions and deliverables are agreed for each project before supply. In the project form, use “Your brief” for your requirements. A public description is sufficient at this stage.</span>
+<span lang="tr" class="tr">Her ülkeden talep kabul ediyoruz. Teslim öncesinde her proje için kapsam, verinin erişime açılma tarihleri, kullanım izinleri ve çıktılar yazılı olarak belirlenir. İhtiyacınızı proje formundaki “Your brief” alanına yazabilirsiniz. İlk aşamada kamuya açık bir tarif yeterlidir.</span>
+</p>
+<div class="actions">
+<a class="btn main" href="/#contact">
+<span lang="en" class="en">Open project brief</span>
+<span lang="tr" class="tr">Proje talep formunu aç</span>
+</a>
+</div>
+</div>
+</section>
+</main>
+<div class="wrap">
+<footer>
+<a href="/">HESTIA Data</a>
+<a href="/privacy.html">
+<span lang="en" class="en">Privacy</span>
+<span lang="tr" class="tr">Gizlilik</span>
+</a>
+</footer>
+</div>
+<script>
+const english = document.getElementById("choose-en");
+const turkish = document.getElementById("choose-tr");
+function setLanguage() {
+  const lang = turkish.checked ? "tr" : "en";
+  document.documentElement.lang = lang;
+  document.title = lang === "tr" ? "Tarımsal Yapay Zekâ Değerlendirme Verileri | HESTIA Data" : "Agricultural AI Evaluation Data | HESTIA Data";
+}
+english.addEventListener("change", setLanguage);
+turkish.addEventListener("change", setLanguage);
+if (new URLSearchParams(location.search).get("lang") === "tr") turkish.checked = true;
+setLanguage();
+</script>
+</body>
+</html>
