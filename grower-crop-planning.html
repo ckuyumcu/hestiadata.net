@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crop planning for growers | HESTIA Data</title>
+<meta name="description" content="Compare two feasible crops before planting using your own yield, farm-gate price and costs. Explore downside scenarios and request a local planning pilot.">
+<link rel="canonical" href="https://hestiadata.net/grower-crop-planning.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Crop planning for growers | HESTIA Data">
+<meta property="og:description" content="A pre-planting pilot for growers comparing two realistic crops or crop mixes, plus a private on-device margin calculator.">
+<meta property="og:url" content="https://hestiadata.net/grower-crop-planning.html">
+<style>
+:root{--ink:#1c352d;--green:#185943;--ground:#fff8e9;--paper:#fffdf5;--rust:#94381f;--muted:#495d52;--line:#ccd0bd;--mint:#e9eee3;--gold:#e6b845;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+a{color:var(--green);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+a:focus-visible,label:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.wrap{width:min(1090px,calc(100% - 76px));margin-inline:auto}
+.vhide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;top:-5rem;left:1rem;background:white;z-index:2;padding:.5em}.skip:focus{top:1rem}
+.tr{display:none}#choose-tr:checked~* .en{display:none}#choose-tr:checked~* .tr{display:inline}
+header{border-bottom:1px solid var(--line);background:var(--ground)}
+.nav,footer{display:flex;align-items:center;justify-content:space-between;gap:20px}.nav{min-height:65px}
+.logo{display:inline-flex;align-items:center}.logo img{display:block;width:118px;height:52px;object-fit:contain}
+.languages{display:flex;border:1px solid var(--line);padding:3px;border-radius:5px;gap:3px}
+.languages label{padding:8px 10px;font-size:13px;font-weight:680;border-radius:3px;cursor:pointer}
+#choose-en:checked~header label[for=choose-en],#choose-tr:checked~header label[for=choose-tr]{background:var(--ink);color:white}
+#choose-en:focus-visible~header label[for=choose-en],#choose-tr:focus-visible~header label[for=choose-tr]{outline:3px solid var(--rust);outline-offset:2px}
+.hero{background:var(--ground);padding:46px 0 38px;border-bottom:1px solid var(--line)}
+.kicker{font-size:15px;font-weight:700;color:var(--rust);margin:0 0 9px}
+h1,h2,h3,p{margin-top:0}h1{font-size:clamp(37px,4.2vw,63px);font-weight:730;line-height:1.04;letter-spacing:-.048em;margin-bottom:17px;max-width:850px;text-wrap:balance}
+.lead{max-width:780px;font-size:clamp(17px,1.42vw,20px);margin:0}
+.actions{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;justify-content:center;align-items:center;text-align:center;min-height:44px;padding:9px 16px;border:1px solid var(--green);border-radius:5px;text-decoration:none;font-weight:600;font-size:15px}
+.btn.main{color:white;background:var(--green)}.btn:hover{box-shadow:inset 0 0 0 1px currentColor}
+section.band{padding:36px 0;border-bottom:1px solid var(--line);scroll-margin-top:1rem}
+h2{font-size:clamp(26px,2.9vw,37px);line-height:1.15;letter-spacing:-.035em;margin-bottom:13px}
+h3{font-size:18px;line-height:1.3;margin:0 0 6px;letter-spacing:-.018em}
+.sample-grid{display:grid;align-items:start;grid-template-columns:1.15fr 1fr;gap:38px}
+.sample-grid p{color:var(--muted);margin-bottom:12px}.fine{font-size:14px}.credit{font-size:13px}
+.tablecard{border:1px solid var(--line);background:var(--mint);padding:15px 19px;border-radius:7px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}caption{text-align:left;font-weight:650;margin:0 0 6px}
+th,td{text-align:right;padding:7px 0;border-bottom:1px solid #bcc7b7}th:first-child,td:first-child{text-align:left}th{font-size:13px;color:var(--muted)}
+.links{display:flex;gap:6px 16px;flex-wrap:wrap}p.links:last-child{margin-bottom:0}.download{display:inline-block;font-weight:650;padding-top:10px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.grid article{border-top:2px solid var(--line);padding-top:12px}.grid p{color:var(--muted);font-size:15px;margin-bottom:0}
+.scope{max-width:850px;margin-top:19px;margin-bottom:0;padding-left:14px;border-left:3px solid var(--gold);color:var(--muted);font-size:15px}
+footer{padding:20px 0;color:var(--muted);font-size:14px;flex-wrap:wrap}
+@media(max-width:760px){.wrap{width:calc(100% - 36px)}.hero{padding:30px 0}.sample-grid,.grid{grid-template-columns:1fr;gap:16px}.grid article{padding-top:9px}section.band{padding:26px 0}}
+@media(max-width:460px){.hero .btn{width:100%}.tablecard{padding:14px}.nav{min-height:58px}body{font-size:16px}}
+
+.calc-intro{max-width:850px;color:var(--muted);margin-bottom:14px}.units,.options{display:grid;gap:15px;grid-template-columns:repeat(2,minmax(0,1fr))}.units{max-width:660px;margin:0 0 17px}.options{max-width:950px}.crop-entry{background:var(--mint);border:1px solid var(--line);border-radius:6px;min-width:0;padding:12px 15px 15px;margin:0}.crop-entry legend{font-weight:700;padding:0 4px}.boxlabel{display:block;font-size:14px;font-weight:650;margin-bottom:4px}.crop-entry label:not(:first-child){margin-top:10px}input.control,select.control{display:block;width:100%;min-height:43px;padding:7px 10px;color:var(--ink);border:1px solid #8d9e90;background:white;border-radius:4px;font:inherit;font-size:16px}.control:focus-visible,button:focus-visible{outline:3px solid var(--rust);outline-offset:2px}.sample-grid{grid-template-columns:1fr 1fr}.btn{cursor:pointer;font-family:inherit}.controls{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.controls button:not(.main){background:transparent}.notes{max-width:950px;margin:7px 0;color:var(--muted);font-size:14px}#error-message:empty{display:none}#error-message{color:#922c16;font-weight:600;margin:10px 0}input[aria-invalid=true]{border:2px solid var(--rust)}.results{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:15px 20px;max-width:950px}.results th,.results td{padding:8px 5px}.results td{font-variant-numeric:tabular-nums}.results th{font-size:13px}.results h3{margin:0 0 8px}#main .results tr>th[scope=row]{font-weight:450}.pilot-scope{max-width:920px}.open-data-link{font-size:14px;color:var(--muted);margin:15px 0 0}.unit-tip{font-size:13px;color:var(--muted);margin:8px 0}.calc-unit-hint{font-size:13px;color:var(--muted);font-weight:400;display:inline}details{font-size:14px;color:var(--muted);margin:10px 0}summary{cursor:pointer;font-weight:650;color:var(--green)}[hidden]{display:none!important}
+@media(max-width:620px){.options,.units{grid-template-columns:1fr}.units{gap:9px}.results{padding:10px}.results th,.results td{padding:7px 3px;overflow-wrap:anywhere}.results th:first-child{max-width:120px}.crop-entry{padding:11px}.results th,.results td{font-size:13px}}
+</style>
+</head>
+<body>
+<input class="vhide" type="radio" id="choose-en" name="language" aria-label="English" lang="en" checked>
+<input class="vhide" type="radio" id="choose-tr" name="language" aria-label="Türkçe" lang="tr">
+<a class="skip" href="#main">
+<span lang="en" class="en">Skip to content</span>
+<span lang="tr" class="tr">İçeriğe geç</span>
+</a>
+<header>
+<div class="wrap nav">
+<a class="logo" href="/" aria-label="HESTIA Data">
+<img src="/assets/brand/hestiadata-lacivert-e83fd915.png" alt="HESTIA Data" width="118" height="52">
+</a>
+<div class="languages">
+<label for="choose-en" lang="en">EN</label>
+<label for="choose-tr" lang="tr">TR</label>
+</div>
+</div>
+</header>
+<main id="main">
+<section class="hero">
+<div class="wrap">
+<p class="kicker">
+<span lang="en" class="en">For growers · Pilot enquiries</span>
+<span lang="tr" class="tr">Çiftçiler için · Pilot talepleri</span>
+</p>
+<h1>
+<span lang="en" class="en">Compare your crop options before planting</span>
+<span lang="tr" class="tr">Ekimden önce ürün seçeneklerinizi karşılaştırın</span>
+</h1>
+<p class="lead">
+<span lang="en" class="en">Choosing what to grow on a particular field? An AI-assisted planning pilot compares two feasible crops or crop mixes using your farm records and relevant, freely accessible evidence. Start with the water you have, the buyer you can reach and the cash you need until payment.</span>
+<span lang="tr" class="tr">Belirli bir tarlaya ne ekeceğinizi mi değerlendiriyorsunuz? Yapay zekâ destekli planlama pilotunda, işletmenizin kayıtları ve ücretsiz erişilebilen ilgili kaynaklarla iki uygulanabilir ürün veya ekim planı karşılaştırılır. Başlangıç noktası elinizdeki su, ulaşabildiğiniz alıcı ve tahsilata kadar gereken nakittir.</span>
+</p>
+<div class="actions">
+<a class="btn main" href="#calculator">
+<span lang="en" class="en">Compare two crops</span>
+<span lang="tr" class="tr">İki ürünü karşılaştır</span>
+</a>
+<a class="btn" href="/#contact">
+<span lang="en" class="en">Request a planning pilot</span>
+<span lang="tr" class="tr">Planlama pilotu talep et</span>
+</a>
+</div>
+</div>
+</section>
+<section class="band">
+<div class="wrap">
+<h2>
+<span lang="en" class="en">What goes into the plan</span>
+<span lang="tr" class="tr">Karşılaştırma için neler gerekir?</span>
+</h2>
+<div class="grid">
+<article>
+<h3>
+<span lang="en" class="en">Field and water</span>
+<span lang="tr" class="tr">Tarla ve su</span>
+</h3>
+<p>
+<span lang="en" class="en">Describe the region, planting and harvest windows, available area, soil or rotation limits and reliable irrigation. Identify both options already feasible on this field.</span>
+<span lang="tr" class="tr">Bölgeyi, ekim ve hasat dönemlerini, kullanılabilir alanı, toprak ve ekim nöbeti kısıtlarını ve güvenilir sulama imkânını belirtin. Bu tarlada uygulanabilir iki seçeneği yazın.</span>
+</p>
+</article>
+<article>
+<h3>
+<span lang="en" class="en">Sales and cash</span>
+<span lang="tr" class="tr">Satış ve nakit</span>
+</h3>
+<p>
+<span lang="en" class="en">Share expected saleable yield, quality grades, farm-gate price or buyer offer, and payment timing where known. Include available working capital and any costs due before the buyer pays.</span>
+<span lang="tr" class="tr">Satılabilir verimi, kalite sınıfını, çiftlik çıkış fiyatını veya varsa gerçek alıcı teklifini ve ödeme vadesini belirtin. İşletme sermayesini ve alıcı ödeme yapana kadar karşılanacak giderleri ekleyin.</span>
+</p>
+</article>
+<article>
+<h3>
+<span lang="en" class="en">Cost and risk</span>
+<span lang="tr" class="tr">Maliyet ve risk</span>
+</h3>
+<p>
+<span lang="en" class="en">List variable costs for each crop and the evidence behind them. Flag uncertainty around water, price, rejects and harvest labour. For a crop mix, give the area allotted to each crop.</span>
+<span lang="tr" class="tr">Her ürünün değişken giderlerini ve dayandıkları kayıtları belirtin. Su, fiyat, satışa uygun olmayan ürün ve hasat işçiliğindeki belirsizlikleri işaretleyin. Karma ekimde her ürüne ayıracağınız alanı yazın.</span>
+</p>
+</article>
+</div>
+<p class="scope pilot-scope">
+<span lang="en" class="en">The proposed output is a short comparison of your expected and downside scenarios, variable-cost break-even prices, cash timing and missing evidence. Before a field-specific recommendation we agree on local agronomist review with your consent, subject to availability. If that review is unavailable, the output stays a scenario comparison.</span>
+<span lang="tr" class="tr">Önerilen çıktı, beklenen ve olumsuz senaryoları, değişken giderleri karşılayan fiyatları, nakit ihtiyacının zamanını ve eksik verileri gösteren kısa bir karşılaştırmadır. Tarlaya özgü bir öneriden önce, onayınızla ve uzman bulunabilirliğine bağlı olarak yerel bir ziraat uzmanının incelemesi planlanır. Bu inceleme mümkün olmazsa çıktı senaryo karşılaştırması olarak kalır.</span>
+</p>
+</div>
+</section>
+<section class="band" id="calculator">
+<div class="wrap">
+<h2>
+<span lang="en" class="en">Two-crop calculator</span>
+<span lang="tr" class="tr">İki ürün için hesaplama</span>
+</h2>
+<p class="calc-intro">
+<span lang="en" class="en">Enter your own values for the same season. Use one saleable crop per option and the same currency and area unit for both. To explore a downside, change the expected saleable yield, price or cost and compare again. The calculation runs on this device.</span>
+<span lang="tr" class="tr">Aynı sezon için kendi değerlerinizi girin. Her seçenekte tek bir satılabilir ürün kullanın. İki seçenekte para ve alan birimleri aynı olmalı. Olumsuz senaryoyu görmek için satılabilir verimi, fiyatı veya maliyeti değiştirerek hesabı tekrarlayın. Hesaplama bu cihazda yapılır.</span>
+</p>
+<noscript>
+<style>#calculator-form{display:none}</style>
+<p>
+<span lang="en" class="en">To use the calculator, enable JavaScript. You can still send a planning enquiry through the project form.</span>
+<span lang="tr" class="tr">Hesaplayıcı için JavaScript’i etkinleştirin. Proje formundan planlama talebi iletebilirsiniz.</span>
+</p>
+</noscript>
+<form id="calculator-form" novalidate>
+<div class="units">
+<div>
+<label for="ccy" class="boxlabel">
+<span lang="en" class="en">Currency code</span>
+<span lang="tr" class="tr">Para birimi kodu</span>
+</label>
+<input id="ccy" class="control" maxlength="3" autocomplete="off" autocapitalize="characters" spellcheck="false" required aria-describedby="unit-notes">
+</div>
+<div>
+<label for="area" class="boxlabel">
+<span lang="en" class="en">Area unit</span>
+<span lang="tr" class="tr">Alan birimi</span>
+</label>
+<select class="control" id="area">
+<option value="ha">ha</option>
+<option value="da">da</option>
+<option value="acre">acre</option>
+</select>
+</div>
+</div>
+<p class="unit-tip" id="unit-notes">
+<span lang="en" class="en">Use a three-letter currency code such as EUR, TRY or USD. Enter amounts without thousands separators. Output weight is in kilograms.</span>
+<span lang="tr" class="tr">EUR, TRY veya USD gibi üç harfli bir para birimi kodu yazın. Sayılarda binlik ayırıcı kullanmayın. Ürün miktarı kilogram cinsindendir.</span>
+</p>
+<div class="options">
+<fieldset class="crop-entry">
+<legend>
+<span lang="en" class="en">Crop A</span>
+<span lang="tr" class="tr">A ürünü</span>
+</legend>
+<label class="boxlabel" for="crop-a">
+<span lang="en" class="en">Crop name</span>
+<span lang="tr" class="tr">Ürün adı</span>
+</label>
+<input class="control" id="crop-a" maxlength="55" required autocomplete="off">
+<label class="boxlabel" for="yield-a">
+<span lang="en" class="en">Saleable yield</span>
+<span lang="tr" class="tr">Satılabilir verim</span> <span class="calc-unit-hint" data-unit="yield">
+</span>
+</label>
+<input class="control" id="yield-a" inputmode="decimal" maxlength="25" required autocomplete="off">
+<label class="boxlabel" for="price-a">
+<span lang="en" class="en">Farm-gate price</span>
+<span lang="tr" class="tr">Çiftlik çıkış fiyatı</span> <span class="calc-unit-hint" data-unit="price">
+</span>
+</label>
+<input class="control" id="price-a" inputmode="decimal" maxlength="25" required autocomplete="off">
+<label class="boxlabel" for="cost-a">
+<span lang="en" class="en">Total variable cost</span>
+<span lang="tr" class="tr">Toplam değişken gider</span> <span class="calc-unit-hint" data-unit="cost">
+</span>
+</label>
+<input class="control" id="cost-a" inputmode="decimal" maxlength="25" required autocomplete="off">
+</fieldset>
+<fieldset class="crop-entry">
+<legend>
+<span lang="en" class="en">Crop B</span>
+<span lang="tr" class="tr">B ürünü</span>
+</legend>
+<label class="boxlabel" for="crop-b">
+<span lang="en" class="en">Crop name</span>
+<span lang="tr" class="tr">Ürün adı</span>
+</label>
+<input class="control" id="crop-b" maxlength="55" required autocomplete="off">
+<label class="boxlabel" for="yield-b">
+<span lang="en" class="en">Saleable yield</span>
+<span lang="tr" class="tr">Satılabilir verim</span> <span class="calc-unit-hint" data-unit="yield">
+</span>
+</label>
+<input class="control" id="yield-b" inputmode="decimal" maxlength="25" required autocomplete="off">
+<label class="boxlabel" for="price-b">
+<span lang="en" class="en">Farm-gate price</span>
+<span lang="tr" class="tr">Çiftlik çıkış fiyatı</span> <span class="calc-unit-hint" data-unit="price">
+</span>
+</label>
+<input class="control" id="price-b" inputmode="decimal" maxlength="25" required autocomplete="off">
+<label class="boxlabel" for="cost-b">
+<span lang="en" class="en">Total variable cost</span>
+<span lang="tr" class="tr">Toplam değişken gider</span> <span class="calc-unit-hint" data-unit="cost">
+</span>
+</label>
+<input class="control" id="cost-b" inputmode="decimal" maxlength="25" required autocomplete="off">
+</fieldset>
+</div>
+<p class="notes">
+<span lang="en" class="en">Use the price you expect at the farm gate before subtracting the costs entered here. Include each variable expense once, including relevant paid inputs, irrigation, labour, harvest and selling costs. Fixed costs, financing and tax are outside this calculation.</span>
+<span lang="tr" class="tr">Hesaba girdiğiniz giderler düşülmeden önceki çiftlik çıkış satış fiyatını kullanın. Satın alınan girdiler, sulama, işçilik, hasat ve satış dahil, geçerli her değişken gideri bir kez yazın. Sabit giderler, finansman ve vergiler bu hesabın dışındadır.</span>
+</p>
+<div class="controls">
+<button type="submit" class="btn main">
+<span lang="en" class="en">Calculate comparison</span>
+<span lang="tr" class="tr">Karşılaştırmayı hesapla</span>
+</button>
+<button type="reset" class="btn">
+<span lang="en" class="en">Clear inputs</span>
+<span lang="tr" class="tr">Girdileri temizle</span>
+</button>
+</div>
+<p id="error-message" role="alert">
+</p>
+</form>
+<div hidden class="results" id="results" aria-live="polite">
+<h3>
+<span lang="en" class="en">Results for your inputs</span>
+<span lang="tr" class="tr">Girdilerinize göre sonuçlar</span>
+</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">
+<span lang="en" class="en">Per area or kg</span>
+<span lang="tr" class="tr">Alan veya kg başına</span>
+</th>
+<th id="crop-label-a" scope="col">
+</th>
+<th id="crop-label-b" scope="col">
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">
+<span lang="en" class="en">Expected sales / area</span>
+<span lang="tr" class="tr">Beklenen satış geliri / alan</span>
+</th>
+<td id="revenue-a">
+</td>
+<td id="revenue-b">
+</td>
+</tr>
+<tr>
+<th scope="row">
+<span lang="en" class="en">Gross margin / area</span>
+<span lang="tr" class="tr">Brüt marj / alan</span>
+</th>
+<td id="margin-a">
+</td>
+<td id="margin-b">
+</td>
+</tr>
+<tr>
+<th scope="row">
+<span lang="en" class="en">Variable-cost break-even / kg</span>
+<span lang="tr" class="tr">Değişken gider başabaş fiyatı / kg</span>
+</th>
+<td id="floor-a">
+</td>
+<td id="floor-b">
+</td>
+</tr>
+</tbody>
+</table>
+<p class="notes">
+<span lang="en" class="en">Gross margin is the amount available to cover fixed costs and other expenses. At zero yield, a per-kilogram break-even price is undefined. The calculation does not select a crop.</span>
+<span lang="tr" class="tr">Brüt marj, sabit maliyetleri ve diğer giderleri karşılamak üzere kalan tutardır. Verim sıfırken kilogram başına başabaş fiyatı tanımsızdır. Bu hesap bir ürünü seçmez.</span>
+</p>
+</div>
+<details>
+<summary>
+<span lang="en" class="en">Calculation method</span>
+<span lang="tr" class="tr">Hesap yöntemi</span>
+</summary>
+<p>
+<span lang="en" class="en">Expected sales per area = saleable kg per area × farm-gate price per kg. Gross margin per area = expected sales per area − variable costs per area. The price required to cover variable costs = variable costs per area ÷ saleable kg per area.</span>
+<span lang="tr" class="tr">Alan başına beklenen satış geliri = alan başına satılabilir kg × kg başına çiftlik çıkış fiyatı. Alan başına brüt marj = alan başına beklenen satış geliri − alan başına değişken giderler. Değişken giderleri karşılayan fiyat = alan başına değişken giderler ÷ alan başına satılabilir kg.</span>
+</p>
+</details>
+</div>
+</section>
+<section class="band">
+<div class="wrap">
+<h2>
+<span lang="en" class="en">Request a planning pilot</span>
+<span lang="tr" class="tr">Planlama pilotu talep edin</span>
+</h2>
+<p class="lead">
+<span lang="en" class="en">In the project form, use “Your brief” for your region, season, two options and the decision you need to make. The service field is optional. A short description is enough. Keep private files with you. We confirm availability and scope together before work begins.</span>
+<span lang="tr" class="tr">Proje formundaki “Your brief” alanına bölgenizi, sezonu, iki seçeneği ve vereceğiniz kararı yazın. Hizmet alanı isteğe bağlıdır. İlk aşamada kısa bir açıklama yeterlidir. Özel dosyalarınızı paylaşmayın. Çalışmaya başlamadan önce uygulanabilirliği ve kapsamı birlikte netleştiririz.</span>
+</p>
+<div class="actions">
+<a class="btn main" href="/#contact">
+<span lang="en" class="en">Open the project form</span>
+<span lang="tr" class="tr">Proje formunu aç</span>
+</a>
+</div>
+<p class="notes">
+<span lang="en" class="en">Using the calculator or sending a planning enquiry grants no licence to AI companies to use your farm records. Any such use requires your separate permission.</span>
+<span lang="tr" class="tr">Hesaplayıcıyı kullanmanız veya planlama talebi göndermeniz, yapay zekâ şirketlerine tarımsal işletme kayıtlarınızı kullanma hakkı vermez. Bu tür her kullanım için ayrıca izniniz gerekir.</span>
+</p>
+<p class="open-data-link">
+<span lang="en" class="en">Evaluating an agricultural AI model?</span>
+<span lang="tr" class="tr">Tarımsal yapay zekâ modelini mi değerlendiriyorsunuz?</span> <a href="/agricultural-ai-evaluation-data.html">
+<span lang="en" class="en">Explore harvest evaluation data</span>
+<span lang="tr" class="tr">Hasat değerlendirme verilerini inceleyin</span>
+</a>
+</p>
+</div>
+</section>
+</main>
+<div class="wrap">
+<footer>
+<a href="/">HESTIA Data</a>
+<a href="/privacy.html">
+<span lang="en" class="en">Privacy</span>
+<span lang="tr" class="tr">Gizlilik</span>
+</a>
+</footer>
+</div>
+<script>
+const get = id => document.getElementById(id);
+const form = get("calculator-form");
+const result = get("results");
+const error = get("error-message");
+let lastCalculation = null;
+const isTurkish = () => get("choose-tr").checked;
+const text = (en, tr) => isTurkish() ? tr : en;
+const currencyCode = () => get("ccy").value.trim().toUpperCase();
+const validCode = code => /^[A-Z]{3}$/.test(code);
+function units() {
+  const currency = validCode(currencyCode()) ? currencyCode() : text("currency", "para birimi");
+  const area = get("area").value;
+  const labels = {yield: "kg/" + area, price: currency + "/kg", cost: currency + "/" + area};
+  document.querySelectorAll("[data-unit]").forEach(el => {el.textContent = "(" + labels[el.dataset.unit] + ")";});
+}
+function parseAmount(field) {
+  const raw = field.value.trim();
+  if (!/^(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(raw)) return null;
+  const n = Number(raw.replace(",", "."));
+  return Number.isFinite(n) && n >= 0 ? n : null;
+}
+function invalid(field, message) {
+  result.hidden = true;
+  lastCalculation = null;
+  field.setAttribute("aria-invalid", "true");
+  error.textContent = message;
+  field.focus();
+}
+function render() {
+  if (!lastCalculation) return;
+  const {items, currency, area} = lastCalculation;
+  const locale = isTurkish() ? "tr-TR" : "en-US";
+  const format = n => new Intl.NumberFormat(locale, {maximumSignificantDigits:8}).format(n);
+  for (const item of items) {
+    get("crop-label-" + item.suffix).textContent = item.crop;
+    for (const k of ["revenue","margin","floor"]) {
+      const unit = currency + "/" + (k === "floor" ? "kg" : area);
+      get(k + "-" + item.suffix).textContent = item[k] === null ? text("Undefined", "Tanımsız") : format(item[k]) + " " + unit;
+    }
+  }
+  result.hidden = false;
+}
+function resetOutput() {
+  lastCalculation = null;
+  result.hidden = true;
+  error.textContent = "";
+  form.querySelectorAll("[aria-invalid]").forEach(el => el.removeAttribute("aria-invalid"));
+}
+function updateLanguage() {
+  document.documentElement.lang = isTurkish() ? "tr" : "en";
+  document.title = text("Crop planning for growers | HESTIA Data", "Çiftçiler için ekim planlaması | HESTIA Data");
+  error.textContent = "";
+  units();
+  render();
+}
+form.addEventListener("input", () => {resetOutput(); units();});
+form.addEventListener("reset", () => {resetOutput(); setTimeout(units,0);});
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  resetOutput();
+  const currency = currencyCode();
+  if (!validCode(currency)) return invalid(get("ccy"), text("Enter a three-letter currency code.", "Üç harfli bir para birimi kodu yazın."));
+  const items = [];
+  for (const suffix of ["a","b"]) {
+    const cropField = get("crop-" + suffix);
+    const crop = cropField.value.trim();
+    if (!crop) return invalid(cropField, text("Enter a name for each crop.", "Her iki ürünün adını girin."));
+    const numbers = {};
+    for (const key of ["yield","price","cost"]) {
+      const field = get(key + "-" + suffix);
+      const val = parseAmount(field);
+      if (val === null) return invalid(field, text("Enter a value of zero or more, without thousands separators.", "Binlik ayırıcı kullanmadan sıfır veya daha büyük bir sayı girin."));
+      numbers[key] = val;
+    }
+    const revenue = numbers.yield * numbers.price;
+    const margin = revenue - numbers.cost;
+    const floor = numbers.yield > 0 ? numbers.cost / numbers.yield : null;
+    if (![revenue,margin].every(Number.isFinite) || (floor !== null && !Number.isFinite(floor))) {
+      return invalid(get("yield-" + suffix),text("These entries exceed the calculation range. Check their units.", "Bu girdiler hesaplama aralığını aşıyor. Birimlerini kontrol edin."));
+    }
+    items.push({suffix,crop,revenue,margin,floor});
+  }
+  lastCalculation = {items,currency,area:get("area").value};
+  render();
+  result.scrollIntoView({block:"nearest"});
+});
+[get("choose-en"),get("choose-tr")].forEach(control => control.addEventListener("change",updateLanguage));
+if (new URLSearchParams(location.search).get("lang") === "tr") get("choose-tr").checked = true;
+updateLanguage();
+</script>
+</body>
+</html>
